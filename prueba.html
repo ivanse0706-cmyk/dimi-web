@@ -100,7 +100,9 @@ header .btn{padding:12px 20px;font-size:15px;min-height:44px;border-radius:12px}
 .typing i{width:7px;height:7px;border-radius:50%;background:#9AA0A8;display:block}
 @media (prefers-reduced-motion:no-preference){.typing i{animation:pulso 1s infinite ease-in-out}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}}
 @keyframes pulso{0%,80%,100%{opacity:.35}40%{opacity:1}}
-.vivo-chips{flex:none;display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 10px}
+.vivo-chips{flex:none;display:flex;flex-wrap:nowrap;gap:8px;padding:0 16px 10px;overflow-x:auto;scrollbar-width:none}
+.vivo-chips::-webkit-scrollbar{display:none}
+.vivo-chips button{flex:none;white-space:nowrap}
 .vivo-chips button{font:600 14px Inter,sans-serif;color:var(--green-ink);background:#fff;border:1.5px solid #BFE9CF;border-radius:999px;padding:9px 14px;min-height:40px;cursor:pointer}
 .vivo-chips button:hover{border-color:var(--green)}
 .vivo-chips button:disabled{opacity:.5;cursor:default}
@@ -448,7 +450,11 @@ const SERVIDOR = "https://turno-bot-prueba.onrender.com";
     const d = document.createElement('div');
     d.className = clase === 'sys' ? 'sys' : 'm ' + clase;
     d.textContent = texto;
-    msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight;
+    msgs.appendChild(d);
+    // Si el mensaje es más alto que la pantalla del chat, se muestra desde su inicio
+    if (d.offsetHeight > msgs.clientHeight - 24) msgs.scrollTop = d.offsetTop - msgs.offsetTop - 12;
+    else msgs.scrollTop = msgs.scrollHeight;
+    return d;
   }
   function escribiendo(on) {
     let t = $('c-typing');
@@ -473,6 +479,7 @@ const SERVIDOR = "https://turno-bot-prueba.onrender.com";
     texto = texto.trim();
     if (!texto || ocupado || cerrado) return;
     burbuja('yo', texto); txt.value = '';
+    if (chips.isConnected) chips.remove();
     bloquear(true); escribiendo(true);
     const lento = setTimeout(() => burbuja('sys', 'Despertando a Dimi, dame unos segundos…'), 8000);
     const ctrl = new AbortController(); const limite = setTimeout(() => ctrl.abort(), 75000);
@@ -483,7 +490,11 @@ const SERVIDOR = "https://turno-bot-prueba.onrender.com";
       });
       const data = await r.json().catch(() => ({}));
       escribiendo(false);
-      (data.respuestas || []).forEach(t => burbuja('dimi', String(t)));
+      const nuevas = (data.respuestas || []).map(t => burbuja('dimi', String(t)));
+      if (nuevas.length > 1) {
+        const primera = nuevas[0];
+        if (msgs.scrollHeight - primera.offsetTop + msgs.offsetTop > msgs.clientHeight) msgs.scrollTop = primera.offsetTop - msgs.offsetTop - 12;
+      }
       if (!r.ok && !(data.respuestas || []).length) burbuja('sys', 'No se pudo enviar. Intenta de nuevo.');
       if (data.modo) cabecera(data.negocio);
       if (data.cerrado) { cerrado = true; chips.remove(); txt.placeholder = 'Demo terminado'; }
