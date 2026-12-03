@@ -114,6 +114,21 @@ header .btn{padding:12px 20px;font-size:15px;min-height:44px;border-radius:12px}
 .btn-light:active{box-shadow:0 1px 0 var(--ink)}
 .ctas{display:flex;flex-wrap:wrap;gap:14px 16px}
 
+/* Marco de celular para el chat de prueba */
+.telefono{position:relative;background:#0E1116;border-radius:52px;padding:12px;max-width:392px;width:100%;margin-left:auto;box-shadow:0 0 0 2px #2A2F37,0 30px 60px -30px rgba(14,17,22,.55)}
+.telefono::before{content:"";position:absolute;right:-4px;top:150px;width:4px;height:64px;border-radius:0 3px 3px 0;background:#2A2F37}
+.telefono::after{content:"";position:absolute;left:-4px;top:120px;width:4px;height:40px;border-radius:3px 0 0 3px;background:#2A2F37}
+.telefono .vivo{border-radius:40px;height:680px;max-width:none;margin:0;box-shadow:none}
+.barra{flex:none;position:relative;display:flex;align-items:center;justify-content:space-between;padding:14px 26px 6px;background:#fff;font:600 14px Inter,sans-serif;color:var(--ink)}
+.isla{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:96px;height:28px;border-radius:20px;background:#0E1116}
+.barra .iconos{display:flex;gap:6px;align-items:center}
+.telefono .phone-top{gap:10px;padding:8px 14px 12px}
+.telefono .phone-top .atras{flex:none;color:var(--green-ink)}
+.telefono .phone-top .acciones{margin-left:auto;display:flex;gap:18px;color:var(--ink-3)}
+.indicador{flex:none;height:22px;display:grid;place-items:center;background:#F2F0EB}
+.indicador i{display:block;width:120px;height:5px;border-radius:3px;background:#0E1116}
+.telefono .vivo-form{padding-bottom:6px}
+
 /* Secciones */
 section{padding:88px 0}
 .sec-head{max-width:40em;margin-bottom:44px}
@@ -184,7 +199,9 @@ footer a{color:var(--ink-2)}
   header .logo{font-size:26px}
   header .btn{padding:10px 16px;font-size:14px}
   .hero .btn{width:100%}
-  .vivo{height:560px;border-radius:22px}
+  .telefono{border-radius:42px;padding:9px;margin:0 auto}
+  .telefono .vivo{height:600px;border-radius:34px}
+  .barra{padding:12px 22px 4px}
   .hero{padding:20px 0 64px}
   section{padding:64px 0}
   .grid4,.pasos,.confianza{grid-template-columns:1fr}
@@ -322,10 +339,24 @@ footer a{color:var(--ink-2)}
         <li><svg width="22" height="20" viewBox="0 0 20 18" aria-hidden="true"><path d="M4 1h12a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H9l-4.5 3.6V13H4a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3z" fill="#25D366"/></svg><span><b>Pregúntale lo que quieras</b> sobre cómo funcionaría en tu WhatsApp.</span></li>
       </ul>
     </div>
+    <div class="telefono">
     <div class="vivo" aria-label="Chat de prueba con Dimi">
+      <div class="barra" aria-hidden="true">
+        <span id="c-hora">9:41</span>
+        <span class="isla"></span>
+        <span class="iconos">
+          <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#0E1116"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#0E1116"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#0E1116"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#0E1116"/></svg>
+          <svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#0E1116" opacity=".45"/><rect x="2" y="2" width="16" height="8" rx="1.8" fill="#0E1116"/><rect x="23.5" y="4" width="2" height="4" rx="1" fill="#0E1116" opacity=".45"/></svg>
+        </span>
+      </div>
       <div class="phone-top">
+        <svg class="atras" width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <div class="av" id="c-av" aria-hidden="true">D</div>
         <div><b id="c-nombre">Dimi</b><span class="en" id="c-estado">en línea</span></div>
+        <span class="acciones" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 10l6-3v10l-6-3"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>
+        </span>
       </div>
       <div class="vivo-msgs" id="c-msgs" role="log" aria-live="polite"></div>
       <div class="vivo-chips" id="c-chips"></div>
@@ -334,6 +365,8 @@ footer a{color:var(--ink-2)}
         <input id="c-txt" type="text" maxlength="800" placeholder="Escribe un mensaje">
         <button type="submit" id="c-enviar" aria-label="Enviar mensaje"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E1116" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg></button>
       </form>
+      <div class="indicador" aria-hidden="true"><i></i></div>
+    </div>
     </div>
   </div>
 </section>
@@ -462,6 +495,8 @@ const SERVIDOR = "https://turno-bot-prueba.onrender.com";
       escribiendo(false); bloquear(false);
     }
   }
+  const hora = () => { const d = new Date(); $('c-hora').textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); };
+  hora(); setInterval(hora, 30000);
   ['Probarlo con mi negocio', 'Ver un ejemplo', '¿Cómo funciona?'].forEach(c => {
     const b = document.createElement('button');
     b.type = 'button'; b.textContent = c;
