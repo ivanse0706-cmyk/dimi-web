@@ -85,12 +85,13 @@ header .btn{padding:12px 20px;font-size:15px;min-height:44px;border-radius:12px}
 }
 
 /* Chat de prueba en vivo */
-.prueba .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.prueba .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.prueba .wrap > *{min-width:0}
 .prueba ul{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-direction:column;gap:14px}
 .prueba li{display:flex;gap:12px;align-items:flex-start;color:var(--ink-2);font-size:16.5px}
 .prueba li svg{flex:none;margin-top:3px}
 .prueba li b{color:var(--ink)}
-.vivo{background:var(--chat);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;height:600px;max-width:480px;width:100%;margin-left:auto;box-shadow:0 1px 0 var(--line),0 24px 48px -28px rgba(14,17,22,.35)}
+.vivo{min-width:0;background:var(--chat);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;height:600px;max-width:480px;width:100%;margin-left:auto;box-shadow:0 1px 0 var(--line),0 24px 48px -28px rgba(14,17,22,.35)}
 .vivo .phone-top{flex:none}
 .vivo .phone-top .en{color:var(--green-ink)}
 .vivo-msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:18px 16px;font-size:15.5px;line-height:1.45;overscroll-behavior:contain}
@@ -100,7 +101,7 @@ header .btn{padding:12px 20px;font-size:15px;min-height:44px;border-radius:12px}
 .typing i{width:7px;height:7px;border-radius:50%;background:#9AA0A8;display:block}
 @media (prefers-reduced-motion:no-preference){.typing i{animation:pulso 1s infinite ease-in-out}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}}
 @keyframes pulso{0%,80%,100%{opacity:.35}40%{opacity:1}}
-.vivo-chips{flex:none;display:flex;flex-wrap:nowrap;gap:8px;padding:0 16px 10px;overflow-x:auto;scrollbar-width:none}
+.vivo-chips{flex:none;min-width:0;max-width:100%;display:flex;flex-wrap:nowrap;gap:8px;padding:0 16px 10px;overflow-x:auto;scrollbar-width:none}
 .vivo-chips::-webkit-scrollbar{display:none}
 .vivo-chips button{flex:none;white-space:nowrap}
 .vivo-chips button{font:600 14px Inter,sans-serif;color:var(--green-ink);background:#fff;border:1.5px solid #BFE9CF;border-radius:999px;padding:9px 14px;min-height:40px;cursor:pointer}
@@ -117,7 +118,7 @@ header .btn{padding:12px 20px;font-size:15px;min-height:44px;border-radius:12px}
 .ctas{display:flex;flex-wrap:wrap;gap:14px 16px}
 
 /* Marco de celular para el chat de prueba */
-.telefono{position:relative;background:#0E1116;border-radius:52px;padding:12px;max-width:392px;width:100%;margin-left:auto;box-shadow:0 0 0 2px #2A2F37,0 30px 60px -30px rgba(14,17,22,.55)}
+.telefono{min-width:0;box-sizing:border-box;position:relative;background:#0E1116;border-radius:52px;padding:12px;max-width:392px;width:100%;margin-left:auto;box-shadow:0 0 0 2px #2A2F37,0 30px 60px -30px rgba(14,17,22,.55)}
 .telefono::before{content:"";position:absolute;right:-4px;top:150px;width:4px;height:64px;border-radius:0 3px 3px 0;background:#2A2F37}
 .telefono::after{content:"";position:absolute;left:-4px;top:120px;width:4px;height:40px;border-radius:3px 0 0 3px;background:#2A2F37}
 .telefono .vivo{border-radius:40px;height:680px;max-width:none;margin:0;box-shadow:none}
@@ -190,7 +191,7 @@ footer a{color:var(--ink-2)}
   .phone,.pie-chat{margin-left:auto;margin-right:auto}
   .grid4{grid-template-columns:1fr 1fr}
   .box{grid-template-columns:1fr;gap:32px}
-  .prueba .wrap{grid-template-columns:1fr;gap:36px}
+  .prueba .wrap{grid-template-columns:minmax(0,1fr);gap:36px}
   .vivo{margin:0 auto}
 }
 /* Celular */
